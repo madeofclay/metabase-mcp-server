@@ -265,3 +265,7 @@ borrados, agregar `METABASE_MCP_ALLOW_DESTRUCTIVE=true` y reiniciar; sin la vari
 **Gotcha detectado (no corregido en este levantamiento):** el `CMD` del `Dockerfile`
 ejecuta `node dist/index.js`, pero el build y `package.json.main` generan
 `dist/server.js` — el contenedor tal como está definido probablemente falla al iniciar.
+
+## GitHub Actions: `uses` fijados por SHA
+
+Al crear o editar un workflow en `.github/workflows/`, todo `uses:` de una acción externa debe ir fijado por SHA completo (40 caracteres) con el tag como comentario. Detalle y cómo resolver el SHA en `.github/workflows/README.md`.
