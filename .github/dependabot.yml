@@ -1,0 +1,20 @@
+# Dependabot para acciones de GitHub: PR semanales agrupados, revision manual, sin automerge.
+# cooldown: no propone versiones publicadas hace menos de 7 dias (ventana para detectar releases maliciosos).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Santiago"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
+    labels: ["dependencies", "github-actions"]
+    commit-message:
+      prefix: "ci"
